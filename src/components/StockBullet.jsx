@@ -2,7 +2,7 @@ import React from 'react';
 import { StarIcon as StarSolid } from '@heroicons/react/24/solid';
 import { StarIcon as StarOutline } from '@heroicons/react/24/outline';
 
-function StockBullet({ stockSymbol, status, logo, reason, timeStamp, isFavorite, onToggleFavorite, onClick, price }) {
+function StockBullet({ stockSymbol, status, logo, reason, timestamp, isFavorite, onToggleFavorite, onClick, price }) {
     const statusColor = {
         Buy: 'text-green-400',
         Hold: 'text-yellow-400',
@@ -44,7 +44,7 @@ function StockBullet({ stockSymbol, status, logo, reason, timeStamp, isFavorite,
             <div className="text-gray-300 flex-1 px-4 truncate">{reason}</div>
 
             {/* Time */}
-            <div className="text-sm text-[#CDCDCD] min-w-[200px] text-end">{timeStamp}</div>
+            <div className="text-sm text-[#CDCDCD] min-w-[200px] text-end">{timestamp}</div>
 
             {/* Favorite Button */}
             <button

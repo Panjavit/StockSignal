@@ -19,7 +19,7 @@ function Register() {
 
     const [isCompleted, setIsCompleted] = useState(false);
 
-    const handleRegisterSubmit = (e) => {
+    const handleRegisterSubmit = async (e) => { 
         e.preventDefault();
 
         let errors = {};
@@ -53,14 +53,27 @@ function Register() {
 
         // 5. ถ้าไม่มี error → mock submit
         if (Object.keys(errors).length === 0) {
-            console.log("✅ Register Data:", {
-                email: registerData.email,
-                password: newPassword,
-            });
+            try {
+                const response = await fetch('http://127.0.0.1:3007/register', { // ที่อยู่ API ของคุณ
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: registerData.email,
+                        password: newPassword
+                    })
+                });
 
-            setIsCompleted(true);
-            setRegisterData({ email: '', password: '' });
-            setNewPassword('');
+                if (response.status === 201) { // 201 Created คือสำเร็จ
+                    setIsCompleted(true); // แสดงหน้า "สมัครสำเร็จ"
+                } else {
+                    // จัดการ Error เช่น อีเมลซ้ำ
+                    const data = await response.json();
+                    setRegisterErrors({ email: data.message });
+                }
+            } catch (error) {
+                console.error("การสมัครสมาชิกล้มเหลว:", error);
+                setRegisterErrors({ email: "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้" });
+            }
         }
     };
 

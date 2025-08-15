@@ -25,21 +25,36 @@ function Login() {
     const validateEmail = (email) =>
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    const handleLogin = () => {
+    const handleLogin = async () => {
         const errs = {};
-
-        if (!validateEmail(loginData.email)) {
-            errs.email = 'กรุณากรอกอีเมลให้ถูกต้อง';
-        }
-        if (loginData.password.length < 6) {
-            errs.password = 'รหัสผ่านไม่ถูกต้อง';
-        }
-
+        if (!validateEmail(loginData.email)) errs.email = 'กรุณากรอกอีเมลให้ถูกต้อง';
+        if (loginData.password.length < 6) errs.password = 'รหัสผ่านไม่ถูกต้อง';
+        
         setLoginErrors(errs);
 
         if (Object.keys(errs).length === 0) {
-            // ทำงานต่อ เช่น ส่ง API
-            setIsLoginOpen(false);
+            try {
+                const response = await fetch('http://127.0.0.1:3007/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: loginData.email,
+                        password: loginData.password
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    //ล็อคอินสำเร็จบันทึก Token แล้วไปหน้า Dashboard
+                    localStorage.setItem('authToken', data.token); 
+                    navigate('/Dashboard');
+                } else {
+                    setLoginErrors({ form: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' });
+                }
+            } catch (error) {
+                console.error("การล็อคอินล้มเหลว:", error);
+                setLoginErrors({ form: 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้' });
+            }
         }
     };
 

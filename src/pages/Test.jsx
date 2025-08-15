@@ -225,7 +225,7 @@ function Test() {
                                     <td className="py-2 px-4 border border-gray-300">{stock.status}</td>
                                     <td className="py-2 px-4 border border-gray-300">{stock.reason}</td>
                                     <td className="py-2 px-4 border border-gray-300">
-                                        {new Date(stock.timeStamp).toLocaleString()}
+                                        {new Date(stock.timestamp).toLocaleString()}
                                     </td>
                                     <td className="py-2 px-4 border border-gray-300">
                                         {stock.isFavorite ? "Yes" : "No"}
